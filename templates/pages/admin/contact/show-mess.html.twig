@@ -3,34 +3,45 @@
 {% block title %}Message de {{ contact.firstName }} {{ contact.lastName }}{% endblock %}
 
 {% block main %}
-<div style="background-color: #811412" class="text-white py-4 text-center">
-    <h1 class="display-5" style="font-family: Georgia, serif;">Message de {{ contact.firstName }}</h1>
-    <p class="mb-0">Reçu le {{ contact.createdAt ? contact.createdAt|date('d/m/Y à H:i') : '-' }}</p>
+
+<div style="background-color: #5c0d0b;" class="text-white py-5 text-center mb-5 shadow">
+    <h1 class="display-4 fw-bold" style="font-family: Georgia, serif;">Message de {{ contact.firstName }}</h1>
+    <p class="mb-0" style="color: rgba(255,255,255,.75);">Reçu le {{ contact.createdAt ? contact.createdAt|date('d/m/Y à H:i') : '-' }}</p>
+    <hr class="mx-auto border-warning opacity-75 mt-3" style="width: 60px; border-width: 2px !important;">
 </div>
 
-<div class="container my-4">
+<div class="container mb-5">
     <div class="row justify-content-center">
-        <div class="col-lg-7">
+        <div class="col-lg-6">
 
-            <div class="card shadow-sm mb-4">
-                <div style="background-color: #d9cab2">
-                    <h5  class="mb-0 text-center"><i class="fa-solid fa-user my-2 me-2"></i>Informations</h5>
+            <div class="card border-0 shadow-sm rounded-3 overflow-hidden mb-4">
+                <div class="text-white py-3 text-center" style="background-color: #5c0d0b;">
+                    <h5 class="mb-0 fw-bold"><i class="fa-solid fa-user me-2"></i>Informations</h5>
                 </div>
-                <div class="text-center card-body">
+                <div class="card-body text-center p-4" style="background-color: #fdfaf5;">
                     <p><strong>Prénom :</strong> {{ contact.firstName }}</p>
                     <p><strong>Nom :</strong> {{ contact.lastName }}</p>
-                    <p class="mb-0"><strong>Email :</strong> <a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>
+                    <p class="mb-0"><strong>Email :</strong> <a href="mailto:{{ contact.email }}" style="color: #5c0d0b;">{{ contact.email }}</a></p>
                 </div>
             </div>
 
-            <div class="text-center card shadow-sm mb-4">
-                <div class="card-header" style="background-color: #d9cab2">
-                    <h5 class="mb-0"><i class="fa-solid fa-envelope me-2"></i>Message</h5>
+            <div class="card border-0 shadow-sm rounded-3 overflow-hidden mb-4">
+                <div class="text-white py-3 text-center" style="background-color: #5c0d0b;">
+                    <h5 class="mb-0 fw-bold"><i class="fa-solid fa-envelope me-2"></i>Message</h5>
                 </div>
-                <div class="card-body">
+                <div class="card-body p-4 text-center" style="background-color: #fdfaf5;">
                     <p class="fs-5">{{ contact.message }}</p>
+                </div>
+            </div>
 
- </div>
+            <div class="text-center">
+                <a href="{{ path('app_admin_contacts') }}" class="text-muted text-decoration-none small">
+                    ← Retour aux messages
+                </a>
+            </div>
+
+        </div>
     </div>
 </div>
-{% endblock %}                    
+
+{% endblock %}

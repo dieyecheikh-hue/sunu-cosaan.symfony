@@ -4,25 +4,57 @@
 
 {% block description %} Ajoutez de nouvelles catégories {% endblock %}
 
-{% block main %} 
-<h1 class="text-center my-1 display-5">Nouvelle catégorie</h1>
+{% block main %}
 
-
-<div class="container">
-  <div class="row">
-  <div class="col-md-5 col-lg-5 mx-auto">
-  {{ form_start(categoryForm) }}
-  <div class="mb-3">
-    <label for="">Nom</label>
-        {{ form_widget(categoryForm.name, {'attr': {'class':'form-control', 'autofocus':'autofocus'}}) }}
-    </div>
-    <div class="text-center my-3">
-       <input formnovalidate type="submit" class="btn btn-primary shadow">
-    </div>
-
-  {{ form_end(categoryForm) }}
-  </div>
-  </div>
+<div style="background-color: #5c0d0b;" class="text-white py-5 text-center mb-5 shadow">
+    <h1 class="display-4 fw-bold" style="font-family: Georgia, serif;">Nouvelle catégorie</h1>
+    <hr class="mx-auto border-warning opacity-75 mt-3" style="width: 60px; border-width: 2px !important;">
 </div>
 
- {% endblock %}
+<div class="container mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="row g-0 shadow rounded-3 overflow-hidden">
+
+                <div class="col-lg-4 text-white p-4 d-flex flex-column justify-content-between" style="background-color: #5c0d0b;">
+                    <div>
+                        <span class="badge rounded-pill px-3 py-2 mb-4" style="background-color: #f0e6d3; color: #045622;">
+                            Admin
+                        </span>
+                        <h2 class="fw-bold mb-2" style="font-family: Georgia, serif; font-size: 1.1rem;">Nouvelle catégorie</h2>
+                        <hr class="border-warning opacity-75 mb-3" style="width: 30px; border-width: 2px !important;">
+                        <p class="small lh-lg" style="color: rgba(255,255,255,.75);">Créez une nouvelle catégorie pour organiser vos articles.</p>
+                    </div>
+                    <a href="{{ path('app_admin_category_index') }}" class="small text-decoration-none" style="color: rgba(255,255,255,.5);">
+                        ← Retour aux catégories
+                    </a>
+                </div>
+
+                <div class="col-lg-8 p-4" style="background-color: #fdfaf5;">
+                    <h3 class="fw-bold mb-1" style="font-family: Georgia, serif; color: #5c0d0b;">
+                        Informations
+                    </h3>
+                    <hr class="mb-4 border-warning opacity-75" style="width: 30px; border-width: 2px !important;">
+
+                    {{ form_start(categoryForm) }}
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold small">Nom de la catégorie</label>
+                        <div class="text-danger small">{{ form_errors(categoryForm.name) }}</div>
+                        {{ form_widget(categoryForm.name, {'attr': {'class': 'form-control rounded-3', 'autofocus': 'autofocus', 'placeholder': 'Ex: Histoire, Culture...'}}) }}
+                    </div>
+
+                    <div class="d-grid">
+                        <input formnovalidate type="submit" class="btn text-white fw-semibold py-2 rounded-pill"
+                               style="background-color: #5c0d0b;" value="Créer la catégorie">
+                    </div>
+
+                    {{ form_end(categoryForm) }}
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

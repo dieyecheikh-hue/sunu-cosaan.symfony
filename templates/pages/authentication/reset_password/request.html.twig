@@ -3,32 +3,62 @@
 {% block title %}Mot de passe oublié{% endblock %}
 
 {% block main %}
-<div class="container my-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6 shadow p-4">
-<div style="background-color: #5c0d0b;" class="text-white py-4 text-center mb-4">
-    <h2 class="display-5" style="font-family: Georgia, serif;">Mot de passe oublié ?</h1>
-</div>
 
-            {% for flash_error in app.flashes('reset_password_error') %}
-                <div class="alert alert-danger" role="alert">{{ flash_error }}</div>
-            {% endfor %}
+<div class="d-flex justify-content-center align-items-center min-vh-100 p-3" style="background-color: #f5ede0;">
+    <div class="col-lg-6">
+        <div class="row g-0 shadow rounded-3 overflow-hidden">
 
-            {{ form_start(requestForm) }}
-                <div class="mb-3">
-                    <label>Email</label>
-                     <div class="text-danger">{{ form_errors(requestForm.email) }}</div>
-                    {{ form_widget(requestForm.email, {'attr': {'class': 'form-control', 'autofocus': 'autofocus'}}) }}
-                    <small>Un lien vous sera envoyé par mail afin de réinitialiser votre mot de passe</small>
+            <div class="col-lg-4 text-white p-4 d-flex flex-column justify-content-between" style="background-color: #5c0d0b;">
+                <div>
+                    <span class="badge rounded-pill px-3 py-2 mb-4" style="background-color: #f0e6d3; color: #045622;">
+                        Sunu Cosaan
+                    </span>
+                    <h2 class="fw-bold mb-2" style="font-family: Georgia, serif; font-size: 1.1rem;">Mot de passe oublié ?</h2>
+                    <hr class="border-warning opacity-75 mb-3" style="width: 30px; border-width: 2px !important;">
+                    <p class="small lh-lg" style="color: rgba(255,255,255,.75);">Entrez votre adresse email et nous vous enverrons un lien pour réinitialiser votre mot de passe.</p>
                 </div>
-                <button formnovalidate class="btn btn-primary w-100">Réinitialiser le mot de passe</button>
-            {{ form_end(requestForm) }}
+                <p class="mb-0 fst-italic small" style="color: rgba(255,255,255,.4); font-family: Georgia, serif;">
+                    "La téranga, c'est accueillir l'autre comme un des siens."
+                </p>
+            </div>
 
-            <p class="text-center mt-3">
-                <a href="{{ path('app_login') }}">Retour à la connexion</a>
-            </p>
+            <div class="col-lg-8 p-4" style="background-color: #fdfaf5;">
 
+                <h3 class="fw-bold mb-1" style="font-family: Georgia, serif; color: #5c0d0b;">
+                    Réinitialisation
+                </h3>
+                <hr class="mb-4 border-warning opacity-75" style="width: 30px; border-width: 2px !important;">
+
+                {% for flash_error in app.flashes('reset_password_error') %}
+                    <div class="alert alert-danger rounded-3 small" role="alert">{{ flash_error }}</div>
+                {% endfor %}
+
+                {{ form_start(requestForm) }}
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold small">Email</label>
+                    <div class="text-danger small">{{ form_errors(requestForm.email) }}</div>
+                    {{ form_widget(requestForm.email, {'attr': {'class': 'form-control rounded-3', 'autofocus': 'autofocus'}}) }}
+                    <small class="text-muted">Un lien vous sera envoyé par mail pour réinitialiser votre mot de passe.</small>
+                </div>
+
+                <div class="d-grid mb-3">
+                    <button formnovalidate type="submit" class="btn text-white fw-semibold py-2 rounded-pill" style="background-color: #5c0d0b;">
+                        Réinitialiser le mot de passe
+                    </button>
+                </div>
+
+                {{ form_end(requestForm) }}
+
+                <hr class="border-warning opacity-50">
+
+                <p class="small text-center mb-0">
+                    <a href="{{ path('app_login') }}" class="fw-semibold text-decoration-none" style="color: #5c0d0b;">← Retour à la connexion</a>
+                </p>
+
+            </div>
         </div>
     </div>
 </div>
+
 {% endblock %}

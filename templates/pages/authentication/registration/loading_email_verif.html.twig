@@ -6,8 +6,40 @@
 
 {% block keywords %} Sénégal, visages, ethnie, origines {% endblock %}
 
-{% block main %} 
- <div style="background-color: #811412" class="text-white py-4 text-center mb-4">
-    <h1 class="display-5" style="font-family: Georgia, serif;">Vérification de votre email</h1>   
+{% block main %}
+
+<div class="d-flex justify-content-center align-items-center min-vh-100 p-3" style="background-color: #f5ede0;">
+    <div class="col-lg-6">
+        <div class="row g-0 shadow rounded-3 overflow-hidden">
+
+            <div class="col-lg-4 text-white p-4 d-flex flex-column justify-content-between" style="background-color: #5c0d0b;">
+                <div>
+                    <span class="badge rounded-pill px-3 py-2 mb-4" style="background-color: #f0e6d3; color: #045622;">
+                        Sunu Cosaan
+                    </span>
+                    <h2 class="fw-bold mb-2" style="font-family: Georgia, serif; font-size: 1.1rem;">Presque terminé !</h2>
+                    <hr class="border-warning opacity-75 mb-3" style="width: 30px; border-width: 2px !important;">
+                    <p class="small lh-lg" style="color: rgba(255,255,255,.75);">Vérifiez votre boîte mail et cliquez sur le lien de confirmation pour activer votre compte.</p>
+                </div>
+                <p class="mb-0 fst-italic small" style="color: rgba(255,255,255,.4); font-family: Georgia, serif;">
+                    "La téranga, c'est accueillir l'autre comme un des siens."
+                </p>
+            </div>
+
+            <div class="col-lg-8 p-4 text-center d-flex flex-column justify-content-center" style="background-color: #fdfaf5;">
+                <i class="fa-solid fa-envelope-circle-check fa-3x mb-3" style="color: #5c0d0b;"></i>
+                <h3 class="fw-bold mb-2" style="font-family: Georgia, serif; color: #5c0d0b;">
+                    Vérification de votre email
+                </h3>
+                <hr class="mb-3 border-warning opacity-75 mx-auto" style="width: 30px; border-width: 2px !important;">
+                <p class="text-muted small lh-lg">Un email de confirmation vous a été envoyé. Cliquez sur le lien pour activer votre compte.</p>
+                <a href="{{ path('app_visitor_welcome') }}" class="text-muted text-decoration-none small mt-3">
+                    ← Retour à l'accueil
+                </a>
+            </div>
+
+        </div>
+    </div>
 </div>
+
 {% endblock %}

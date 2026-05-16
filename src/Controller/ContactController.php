@@ -35,8 +35,9 @@ class ContactController extends AbstractController
             $entityManager->flush();
 
             $email = (new Email())
-                ->from($contact->getEmail())
+                ->from('noreply@sunucosaan.fr')
                 ->to('cybertarantula9@gmail.com')
+                ->replyTo($contact->getEmail())
                 ->subject('Nouveau message de contact')
                 ->html('
                     <p><strong>Prénom :</strong> '.$contact->getFirstName().'</p>
