@@ -9,7 +9,7 @@
     <meta name="description" content="Inscrivez vous pour ne pas manquer nos prochains articles !">
     <meta name="author" content="Cheikh">
     <meta name="publisher" content="Sénégal rekk">
-    <meta name="theme-color" content="#e81515da">
+    <meta name="theme-color" content="#5c0d0b;">
 
     <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
@@ -17,82 +17,102 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
     <link rel="manifest" href="/images/site.webmanifest">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer">
-
-
-
     {% block stylesheets %}
         {{ encore_entry_link_tags('app') }}
     {% endblock %}
 </head>
 
-<body style="background-color: #F5EDE0">
-<main>
-    <div class="d-flex justify-content-center align-items-center vh-100">
-        <div class="col-lg-6 py-4">
+<body style="background-color: #f5ede0;">
 
-            <div style="background-color: #811412" class="text-white py-4 text-center mb-4">
-               <h1 class="display-5" style="font-family: Georgia, serif;">Inscription</h1>   
-           </div>
+<div class="d-flex justify-content-center align-items-center min-vh-100 p-3">
+    <div class="col-lg-8">
+        <div class="row g-0 shadow rounded-3 overflow-hidden">
 
-            {% for flash_error in app.flashes('verify_email_error') %}
-                <div class="alert alert-danger text-center" role="alert">{{ flash_error }}</div>
-            {% endfor %}
-
-            {{ form_start(registrationForm) }}
-            {{ form_errors(registrationForm) }}
-
-            <div class="row mb-3">
-                <div class="col-md-6">
-                    <label for="registration_form_firstName">Prénom</label>
-                    <div class="text-danger">{{ form_errors(registrationForm.firstName) }}</div>
-                    {{ form_widget(registrationForm.firstName, {'attr': {'class': 'form-control', 'autofocus': 'autofocus'}}) }}
-                </div>
-                <div class="col-md-6">
-                    <label for="registration_form_lastName">Nom</label>
-                    <div class="text-danger">{{ form_errors(registrationForm.lastName) }}</div>
-                    {{ form_widget(registrationForm.lastName, {'attr': {'class': 'form-control'}}) }}
-                </div>
-            </div>
-
-            <div class="mb-3">
-                <label for="registration_form_email">Email</label>
-                {{ form_widget(registrationForm.email, {'attr': {'class': 'form-control'}}) }}
-            </div>
-
-            <div class="mb-3">
-                <label for="registration_form_password_first">Mot de passe</label>
-                {{ form_widget(registrationForm.password.first, {'attr': {'class': 'form-control', 'placeholder': 'Minimum 12 caractères.'}}) }}
-            </div>
-
-            <div class="mb-3">
-                <label for="registration_form_password_second">Confirmation du mot de passe</label>
-                {{ form_widget(registrationForm.password.second, {'attr': {'class': 'form-control', 'placeholder': 'Minimum 12 caractères.'}}) }}
-            </div>
-               
-            <p class="text-center my-3">
-                <a href="{{path('app_forgot_password_request')}}">Mot de passe oublié ?</a>
-            </p>
             
-            <div>
-                <input style="background-color: #811412" type="submit" class="btn btn-primary w-100 shadow my-3" value="S'inscrire">
+            <div class="col-lg-4 text-white p-4 d-flex flex-column justify-content-between" style="background-color: #5c0d0b;">
+                <div>
+
+                    <span class="badge rounded-pill px-3 py-2 mb-4" style="background-color: #f0e6d3; color: #045622;">
+                        Sunu Cosaan
+                    </span>
+                    <h2 class="fw-bold mb-2" style="font-family: Georgia, serif; font-size: 1.2rem;">Rejoignez-nous !</h2>
+                    <hr class="border-warning opacity-75 mb-3" style="width: 30px; border-width: 2px !important;">
+                    <p class="small lh-lg" style="color: rgba(255,255,255,.75);">Créez votre compte et accédez à l'intégralité de nos articles sur les peuples du Sénégal.</p>
+                </div>
+                <p class="mb-0 fst-italic small" style="color: rgba(255,255,255,.4); font-family: Georgia, serif;">
+                    "La téranga, c'est accueillir l'autre comme un des siens."
+                </p>
             </div>
 
-            {{ form_end(registrationForm) }}
+           
+            <div class="col-lg-8 p-4" style="background-color: #fdfaf5;">
 
-            <p class="text-center my-3">
-                Déjà un compte ? <a href="{{ path('app_login') }}">Connectez-vous</a>
-            </p>
-            <p class="text-center my-3">
-                <a href="{{ path('app_visitor_welcome') }}">Accueil</a>
-            </p>
+                <h3 class="fw-bold mb-1" style="font-family: Georgia, serif; color: #5c0d0b;">
+                    Inscription
+                </h3>
+                <hr class="mb-4 border-warning opacity-75" style="width: 30px; border-width: 2px !important;">
 
+                {% for flash_error in app.flashes('verify_email_error') %}
+                    <div class="alert alert-danger rounded-3 small" role="alert">{{ flash_error }}</div>
+                {% endfor %}
+
+                {{ form_start(registrationForm) }}
+                {{ form_errors(registrationForm) }}
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small">Prénom</label>
+                        <div class="text-danger small">{{ form_errors(registrationForm.firstName) }}</div>
+                        {{ form_widget(registrationForm.firstName, {'attr': {'class': 'form-control rounded-3', 'autofocus': 'autofocus'}}) }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small">Nom</label>
+                        <div class="text-danger small">{{ form_errors(registrationForm.lastName) }}</div>
+                        {{ form_widget(registrationForm.lastName, {'attr': {'class': 'form-control rounded-3'}}) }}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold small">Email</label>
+                    {{ form_widget(registrationForm.email, {'attr': {'class': 'form-control rounded-3'}}) }}
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small">Mot de passe</label>
+                        {{ form_widget(registrationForm.password.first, {'attr': {'class': 'form-control rounded-3', 'placeholder': 'Min. 12 caractères'}}) }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small">Confirmation</label>
+                        {{ form_widget(registrationForm.password.second, {'attr': {'class': 'form-control rounded-3', 'placeholder': 'Min. 12 caractères'}}) }}
+                    </div>
+                </div>
+
+                <div class="d-grid mb-3">
+                    <input type="submit" class="btn text-white fw-semibold py-2 rounded-pill"
+                           style="background-color: #5c0d0b;" value="S'inscrire">
+                </div>
+
+                {{ form_end(registrationForm) }}
+
+                <hr class="border-warning opacity-50">
+
+                <p class="small text-center mb-1">
+                    Déjà un compte ?
+                    <a href="{{ path('app_login') }}" class="fw-semibold text-decoration-none" style="color: #5c0d0b;">Connectez-vous</a>
+                </p>
+                <p class="small text-center mb-0">
+                    <a href="{{ path('app_visitor_welcome') }}" class="text-muted text-decoration-none">← Retour à l'accueil</a>
+                </p>
+
+            </div>
         </div>
     </div>
-</main>
+</div>
 
 {% block javascripts %}
     {{ encore_entry_script_tags('app') }}
 {% endblock %}
+
 </body>
 </html>

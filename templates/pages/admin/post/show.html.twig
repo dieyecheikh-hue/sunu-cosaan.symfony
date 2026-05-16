@@ -6,7 +6,7 @@
 
 {% block main %} 
 
-<div style="background-color: #811412" class="text-white py-4 text-center mb-4">
+<div style="background-color: #5c0d0b;" class="text-white py-4 text-center mb-4">
     <h1 class="display-5" style="font-family: Georgia, serif;">{{ post.title }}</h1>
     <p class="text-white">{{ post.category.name }} — {{ post.createdAt|format_date }}</p>
 </div>
@@ -29,7 +29,7 @@
             </div>
 
             <div class="text-center mt-4">
-                <a href="{{ path('app_admin_post_index') }}" style="background-color: #a70a08" class="btn text-white px-4">
+                <a href="{{ path('app_admin_post_index') }}" style="background-color: #5c0d0b;" class="btn text-white px-4">
                     Retour aux articles
                 </a>
                 <a href="{{ path('app_admin_post_edit', {'id': post.id}) }}" style="background-color: #40a708" class="btn text-white px-4">

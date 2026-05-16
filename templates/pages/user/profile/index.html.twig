@@ -1,45 +1,64 @@
-{% extends 'themes/base_admin.html.twig' %}
+{% extends 'themes/base_user.html.twig' %}
 
 {% block main %}
 
-<div style="background-color: #811412" class="text-white py-4 text-center mb-4">
-        <h1 class="display-5" style="font-family: Georgia, serif;">Mon profil</h1>
-    </div>
-<div class="p-4">
-    
-
-    {% for message in app.flashes('success') %}
-        <div class="alert alert-success text-center">{{ message }}</div>
-    {% endfor %}
-
-    {{ form_start(form) }}
-
-        <div class="mb-3">
-            <label>Prénom</label>
-            <div class="text-danger">{{ form_errors(form.firstName) }}</div>
-            {{ form_widget(form.firstName, {'attr': {'class': 'form-control'}}) }}
-        </div>
-
-        <div class="mb-3">
-            <label>Nom</label>
-            <div class="text-danger">{{ form_errors(form.lastName) }}</div>
-            {{ form_widget(form.lastName, {'attr': {'class': 'form-control'}}) }}
-        </div>
-
-        <div class="mb-3">
-            <label>Email</label>
-            <div class="text-danger">{{ form_errors(form.email) }}</div>
-            {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
-        </div>
-
-        <div class="mb-3">
-            <label>Mot de passe</label>
-            <div class="text-danger">{{ form_errors(form.password) }}</div>
-            {{ form_widget(form.password, {'attr': {'class': 'form-control'}}) }}
-        </div>
-
-        <button style="background-color: #811412" type="submit" class="btn text-white w-100 shadow">Enregistrer</button>
-
-    {{ form_end(form) }}
+{# ── HERO ─────────────────────────────────────────────── #}
+<div style="background-color: #5c0d0b;;" class="text-white py-5 text-center mb-5 shadow">
+    <h1 class="display-4 fw-bold" style="font-family: Georgia, serif;">Mon profil</h1>
+    <hr class="mx-auto border-warning opacity-75 mt-3" style="width: 60px; border-width: 2px !important;">
 </div>
+
+<div class="container mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success text-center rounded-3">{{ message }}</div>
+            {% endfor %}
+
+            <div class="card border-0 shadow-sm rounded-3 p-4">
+
+                {{ form_start(form) }}
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small">Prénom</label>
+                        <div class="text-danger small">{{ form_errors(form.firstName) }}</div>
+                        {{ form_widget(form.firstName, {'attr': {'class': 'form-control rounded-3'}}) }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small">Nom</label>
+                        <div class="text-danger small">{{ form_errors(form.lastName) }}</div>
+                        {{ form_widget(form.lastName, {'attr': {'class': 'form-control rounded-3'}}) }}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold small">Email</label>
+                    <div class="text-danger small">{{ form_errors(form.email) }}</div>
+                    {{ form_widget(form.email, {'attr': {'class': 'form-control rounded-3'}}) }}
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold small">Mot de passe</label>
+                    <div class="text-danger small">{{ form_errors(form.password) }}</div>
+                    {{ form_widget(form.password, {'attr': {'class': 'form-control rounded-3'}}) }}
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <a href="{{ path('app_user_home') }}" class="text-muted text-decoration-none small">
+                        ← Retour à l'accueil
+                    </a>
+                    <button type="submit" class="btn text-white fw-semibold px-4 py-2 rounded-pill" style="background-color: #811412;">
+                        Enregistrer
+                    </button>
+                </div>
+
+                {{ form_end(form) }}
+
+            </div>
+        </div>
+    </div>
+</div>
+
 {% endblock %}

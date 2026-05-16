@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Contact;
 use App\Form\ContactType;
+use App\Repository\BannedEmailRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -15,13 +16,20 @@ use Symfony\Component\Routing\Attribute\Route;
 class ContactController extends AbstractController
 {
     #[Route('/contact', name: 'app_contact')]
-    public function index(Request $request, MailerInterface $mailer, EntityManagerInterface $entityManager): Response
+    public function index(Request $request, MailerInterface $mailer, EntityManagerInterface $entityManager, BannedEmailRepository $bannedEmailRepository): Response
     {
         $contact = new Contact();
         $form = $this->createForm(ContactType::class, $contact);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $bannedEmail = $bannedEmailRepository->findOneBy(['email' => $contact->getEmail()]);
+            if ($bannedEmail) {
+                $this->addFlash('error', 'Vous êtes bloqué. Vous ne pouvez pas envoyer de message.');
+
+                return $this->redirectToRoute('app_contact');
+            }
+
             $contact->setCreatedAt(new \DateTimeImmutable());
             $entityManager->persist($contact);
             $entityManager->flush();

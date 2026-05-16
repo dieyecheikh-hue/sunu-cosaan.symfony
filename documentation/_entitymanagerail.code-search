@@ -1,0 +1,77 @@
+# Query: $entitymanagerail
+# ContextLines: 1
+
+20 results - 6 files
+
+src\Controller\ContactController.php:
+  28  
+  29:             $entitail = (new Email())
+  30                  ->from($contact->getEmail())
+
+  39  
+  40:             $mailer->send($entityManagerail);
+  41  
+
+src\Controller\Authentication\Registration\RegistrationController.php:
+  21  {
+  22:     public function __construct(private EmailVerifier $entityManagerailVerifier)
+  23      {
+
+src\Controller\Authentication\ResetPassword\ResetPasswordController.php:
+   43          if ($form->isSubmitted() && $form->isValid()) {
+   44:             /** @var string $entityManagerail */
+   45:             $entityManagerail = $form->get('email')->getData();
+   46  
+   47:             return $this->processSendingPasswordResetEmail($entityManagerail, $mailer, $translator
+   48              );
+
+  130  
+  131:     private function processSendingPasswordResetEmail(string $entityManagerailFormData, MailerInterface $mailer, TranslatorInterface $translator): RedirectResponse
+  132      {
+  133          $user = $this->entityManager->getRepository(User::class)->findOneBy([
+  134:             'email' => $entityManagerailFormData,
+  135          ]);
+
+  157  
+  158:         $entityManagerail = (new TemplatedEmail())
+  159              ->from(new Address('cybertarantula9@gmail.com', 'Cheikh'))
+
+  167  
+  168:         $mailer->send($entityManagerail);
+  169  
+
+src\Entity\Contact.php:
+  23      #[ORM\Column(length: 255, unique: true)]
+  24:     private ?string $entityManagerail = null;
+  25  
+
+  65  
+  66:     public function setEmail(string $entityManagerail): static
+  67      {
+  68:         $this->email = $entityManagerail;
+  69  
+
+src\Security\EmailVerifier.php:
+  21  
+  22:     public function sendEmailConfirmation(string $verifyEmailRouteName, User $user, TemplatedEmail $entityManagerail): void
+  23      {
+
+  30  
+  31:         $context = $entityManagerail->getContext();
+  32          $context['signedUrl'] = $signatureComponents->getSignedUrl();
+
+  35  
+  36:         $entityManagerail->context($context);
+  37  
+  38:         $this->mailer->send($entityManagerail);
+  39      }
+
+src\Security\LoginAuthenticator.php:
+  32  
+  33:         $entityManagerail = $request->getPayload()->getString('email');
+  34  
+  35:         $request->getSession()->set(SecurityRequestAttributes::LAST_USERNAME, $entityManagerail);
+  36  
+  37          return new Passport(
+  38:             new UserBadge($entityManagerail),
+  39              new PasswordCredentials($request->getPayload()->getString('password')),

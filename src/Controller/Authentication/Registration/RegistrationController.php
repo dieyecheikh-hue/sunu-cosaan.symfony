@@ -4,6 +4,7 @@ namespace App\Controller\Authentication\Registration;
 
 use App\Entity\User;
 use App\Form\RegistrationFormType;
+use App\Repository\BannedEmailRepository;
 use App\Repository\UserRepository;
 use App\Security\EmailVerifier;
 use Doctrine\ORM\EntityManagerInterface;
@@ -24,13 +25,22 @@ class RegistrationController extends AbstractController
     }
 
     #[Route('/inscription', name: 'app_register')]
-    public function register(Request $request, UserPasswordHasherInterface $userPasswordHasher, EntityManagerInterface $entityManager): Response
+    public function register(Request $request, UserPasswordHasherInterface $userPasswordHasher, EntityManagerInterface $entityManager, BannedEmailRepository $bannedEmailRepository): Response
     {
         $user = new User();
         $form = $this->createForm(RegistrationFormType::class, $user);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            // On vérifie si l'email est dans la liste des bannis
+            $bannedEmail = $bannedEmailRepository->findOneBy(['email' => $user->getEmail()]);
+
+            if ($bannedEmail) {
+                $this->addFlash('danger', 'Cette adresse email est bannie.');
+
+                return $this->redirectToRoute('app_register');
+            }
+
             $password = $form->get('password')->getData();
             $user->setPassword($userPasswordHasher->hashPassword($user, $password));
             $user->setCreatedAt(new \DateTimeImmutable());
@@ -42,7 +52,7 @@ class RegistrationController extends AbstractController
 
             $this->emailVerifier->sendEmailConfirmation('app_verify_email', $user,
                 (new TemplatedEmail())
-                    ->from(new Address('cybertarantula9@gmail.com', 'Cheikh'))
+                    ->from(new Address('noreply@sunucosaan.fr', 'Sunu Cosaan'))
                     ->to((string) $user->getEmail())
                     ->subject('Veuillez confirmer votre email')
                     ->htmlTemplate('emails/confirmation_email.html.twig')
@@ -77,7 +87,6 @@ class RegistrationController extends AbstractController
             return $this->redirectToRoute('app_register');
         }
 
-        // validate email confirmation link, sets User::isVerified=true and persists
         try {
             $this->emailVerifier->handleEmailConfirmation($request, $user);
         } catch (VerifyEmailExceptionInterface $exception) {
@@ -86,7 +95,6 @@ class RegistrationController extends AbstractController
             return $this->redirectToRoute('app_register');
         }
 
-        // @TODO Change the redirect on success and handle or remove the flash message in your templates
         $this->addFlash('success', 'Votre compte a été verifié, vous pouvez désormais vous connecter');
 
         return $this->redirectToRoute('app_visitor_welcome');
