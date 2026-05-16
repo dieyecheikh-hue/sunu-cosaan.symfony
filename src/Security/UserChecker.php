@@ -22,6 +22,10 @@ class UserChecker implements UserCheckerInterface
             return;
         }
 
+        if ($user->isBanned()) {
+            throw new CustomUserMessageAccountStatusException('Votre compte a été banni. Vous ne pouvez plus vous connecter.');
+        }
+
         if (!$user->isVerified()) {
             throw new CustomUserMessageAccountStatusException('Veuillez vérifier votre compte par email si vous souhaitez vous connecter.');
         }

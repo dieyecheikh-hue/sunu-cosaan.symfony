@@ -1,0 +1,79 @@
+{% extends './themes/base_admin.html.twig' %}
+
+{% block title %}Emails bloqués{% endblock %}
+
+{% block main %}
+
+
+<div style="background-color: #5c0d0b;" class="text-white py-5 text-center mb-5 shadow">
+    <h1 class="display-4 fw-bold" style="font-family: Georgia, serif;">Bloquer/Débloquer un email</h1>
+    <hr class="mx-auto border-warning opacity-75 mt-3" style="width: 60px; border-width: 2px !important;">
+</div>
+
+<div class="container mb-5">
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success rounded-3 mb-4">{{ message }}</div>
+    {% endfor %}
+
+    <div class="row g-5">
+
+      
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm rounded-3 p-4">
+                <h5 class="fw-bold mb-3" style="font-family: Georgia, serif; color: #5c0d0b;">Bloquer un email</h5>
+                <hr class="border-warning opacity-75 mb-3" style="width: 30px; border-width: 2px !important;">
+
+                {{ form_start(form) }}
+                    <div class="mb-3">
+                        {{ form_label(form.email, null, {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
+                        {{ form_widget(form.email, {'attr': {'class': 'form-control rounded-3'}}) }}
+                        {{ form_errors(form.email) }}
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn text-white fw-semibold rounded-pill" style="background-color: #5c0d0b;">
+                            Bloquer
+                        </button>
+                    </div>
+                {{ form_end(form) }}
+
+            </div>
+        </div>
+
+    
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="text-white" style="background-color: #5c0d0b;">
+                        <tr>
+                            <th class="p-3">Email</th>
+                            <th class="p-3">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for bannedEmail in bannedEmails %}
+                        <tr>
+                            <td class="p-3">{{ bannedEmail.email }}</td>
+                            <td class="p-3">
+                                <form method="post" action="{{ path('app_admin_banned_email_delete', {'id': bannedEmail.id}) }}">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token('delete-banned-email-' ~ bannedEmail.id) }}">
+                                    <button type="submit" class="btn btn-sm btn-danger rounded-pill fw-semibold">
+                                        Débloquer
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="2" class="text-center text-muted fst-italic p-4">Aucun email bloqué.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

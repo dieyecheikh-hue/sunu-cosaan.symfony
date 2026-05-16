@@ -6,7 +6,7 @@
 
 {% block main %} 
 
-<div style="background-color: #811412" class="text-white py-4 text-center mb-4">
+<div style="background-color: #5c0d0b;" class="text-white py-4 text-center mb-4">
     <h1 class="display-5" style="font-family: Georgia, serif;">{{ post.title }}</h1>
     <p class="text-white">{{ post.category.name }} </p>
 </div>
@@ -50,14 +50,14 @@
     <h4 class="mt-4">Laisser un commentaire</h4>
     {{ form_start(commentForm) }}
         {{ form_widget(commentForm.content) }}
-        <button type="submit" class="btn text-white mt-2" style="background-color: #811412">
+        <button type="submit" class="btn text-white mt-2" style="background-color: #5c0d0b;">
             Envoyer
         </button>
     {{ form_end(commentForm) }}
 {% else %}
     <div class="alert text-center mt-4" style="background-color: #d9cab2">
         <p class="mb-1">Vous souhaitez laisser un commentaire ?</p>
-        <a href="{{ path('app_register') }}" class="btn text-white me-2" style="background-color: #811412">S'inscrire</a>
+        <a href="{{ path('app_register') }}" class="btn text-white me-2" style="background-color: #5c0d0b;">S'inscrire</a>
         <a href="{{ path('app_login') }}" class="btn">Se connecter</a>
     </div>
 {% endif %}
@@ -65,7 +65,7 @@
             </div>
 
             <div class="text-center my-4">
-                <a href="{{path("app_visitor_blog_index")}}" style="background-color: #811412" class="btn text-white px-4">
+                <a href="{{path("app_visitor_blog_index")}}" style="background-color: #5c0d0b;" class="btn text-white px-4">
                      Retour au blog
                 </a>
             </div>

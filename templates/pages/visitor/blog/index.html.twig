@@ -6,58 +6,63 @@
 
 {% block keywords %} Sénégal, visages, ethnie, origines {% endblock %}
 
-{% block main %} 
+{% block main %}
 
-<div style="background-color: #045622;" class="text-white py-4 text-center mb-4">
-    <h1 class="display-5" style="font-family: Georgia, serif;">Découvrez notre blog !</h1> 
+
+
+<div {% if app.user %} style="background-color: #5c0d0b;" {% else %}style="background-color: #045622" {% endif %}  class="text-white py-5 text-center mb-5 shadow">
+    <h1 class="display-4 fw-bold" style="font-family: Georgia, serif; letter-spacing: 1px;">
+        Découvrez notre blog !
+    </h1>
+    <hr class="mx-auto border-warning opacity-75" style="width: 60px; border-width: 2px !important;">
 </div>
 
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-lg-8">
+<div class="container mb-5">
 
-            <div class="shadow p-4 mb-4" style="background-color: #f0e6d3; data-aos="fade-down">
-                <h3 class="text-center my-3" style="font-family: Georgia, serif; color: #045622;">
-                    C'est à vous !
-                </h3>
-                <div class="fs-5">
-                    <p>Sur ce blog, nous vous invitons à découvrir la richesse et la diversité des ethnies du Sénégal.
-                        Chaque article met en lumière l'histoire, les traditions et les modes de vie propres à chaque communauté.
-                        Des Wolofs aux Diolas, en passant par les Sérères et bien d'autres, chaque peuple porte un héritage unique.
-                        À travers ces contenus, nous valorisons les cultures, les langues et les savoirs transmis de génération en génération.
-                        Notre objectif est de préserver la mémoire culturelle et de faire connaître les visages authentiques du Sénégal.
-                        Plongez dans ces récits pour mieux comprendre l'âme et la diversité de notre patrimoine.
-                    </p> 
-                </div>
-            </div>
-
-            {% for post in posts %}
-            <div class="card shadow p-4 mb-4 text-center">
-                {% if post.image %}
-                    <div class="d-flex justify-content-center mb-3">
-                        <img class="img-fluid" style="max-height: 150px; object-fit: cover;" 
-                             src="{{ vich_uploader_asset(post, 'imageFile') }}" 
-                             alt="{{ post.title }}">
-                    </div>
-                {% endif %}
-
-                <h3>{{ post.title }}</h3>
-                <p class="text-muted">{{ post.category.name }}</p>
-                <p>{{ post.description }}</p>
-
-                <div>
-                    <a class="btn text-white" style="background-color: #a70a08" 
-                       href="{{ path('app_visitor_blog_show', {'slug': post.slug}) }}">
-                        Lire l'article
-                    </a>
-                </div>
-            </div>
-            {% else %}
-                <p class="text-center">Aucun article publié pour le moment.</p>
-            {% endfor %}
-
-        </div>
+    
+    <div class="card border-0 shadow-sm rounded-3 p-4 p-lg-5 mb-5 border-start border-4 border-warning" style="background-color: #f0e6d3;" data-aos="fade-down">
+        <h3 class="text-center mb-4 fw-bold" style="font-family: Georgia, serif; color: #045622;">
+            C'est à vous !
+        </h3>
+        <p class="fs-5 lh-lg mb-0">Sur ce blog, nous vous invitons à découvrir la richesse et la diversité des ethnies du Sénégal.
+            Chaque article met en lumière l'histoire, les traditions et les modes de vie propres à chaque communauté.
+            Des Wolofs aux Diolas, en passant par les Sérères et bien d'autres, chaque peuple porte un héritage unique.
+            À travers ces contenus, nous valorisons les cultures, les langues et les savoirs transmis de génération en génération.
+            Notre objectif est de préserver la mémoire culturelle et de faire connaître les visages authentiques du Sénégal.
+            Plongez dans ces récits pour mieux comprendre l'âme et la diversité de notre patrimoine.
+        </p>
     </div>
+
+   
+   
+    <div class="row align-items-stretch g-4">
+        {% for post in posts %}
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+            <div class="card border-0 shadow-sm rounded-3 overflow-hidden h-100">
+                {% if post.image %}
+                    <img class="card-img-top" style="height: 200px; object-fit: cover; object-position: center;"
+                         src="{{ vich_uploader_asset(post, 'imageFile') }}" alt="{{ post.title }}">
+                {% endif %}
+                <div class="card-body d-flex flex-column text-center p-4">
+                    <span class="badge mb-3 align-self-center px-3 py-2 rounded-pill" style="background-color: #f0e6d3; color: #045622;">
+                        {{ post.category.name }}
+                    </span>
+                    <h3 class="card-title fw-bold fs-5 mb-3" style="font-family: Georgia, serif;">{{ post.title }}</h3>
+                    <p class="card-text text-muted flex-grow-1">{{ post.description }}</p>
+                    <div class="mt-auto pt-3">
+                        <a class="btn text-white px-4 py-2 rounded-pill fw-semibold" style="background-color: #811412;"
+                           href="{{ path('app_visitor_blog_show', {'slug': post.slug}) }}">
+                            Lire l'article
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+            <p class="text-center w-100 text-muted fst-italic">Aucun article publié pour le moment.</p>
+        {% endfor %}
+    </div>
+
 </div>
 
 {% endblock %}

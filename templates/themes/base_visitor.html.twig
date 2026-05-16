@@ -38,7 +38,7 @@
 <body style="background-color: #F5EDE0" class="mbody">
  
     
-    <nav style="background-color: #045622" class="navbar navbar-expand-lg shadow">
+    <nav {% if app.user %} style="background-color: #5c0d0b" {% else %}style="background-color: #045622" {% endif %} class="navbar navbar-expand-lg shadow">
         <div class="container-fluid">
 
             <a class="navbar-brand" href="{{path("app_visitor_welcome")}}">
@@ -57,9 +57,17 @@
                         <a class="nav-link text-white" href="{{path("app_visitor_aboutus")}}">A propos de nous</a>
                     </li>
 
+
+                    {% if app.user %}
+                    <li class="nav-item">
+                        <a class="nav-link active text-white" href="{{ path('app_user_profile') }}">Mon profil</a>
+                    </li> 
+                   {% endif %}
+
                     <li class="nav-item">
                         <a class="nav-link text-white" href="{{path("app_visitor_blog_index")}}">Blog</a>
                     </li>
+
 
                     <li class="nav-item">
                         <a class="nav-link text-white" href="{{ path('app_contact') }}">
@@ -95,14 +103,11 @@
                     <li class="nav-item">
                         <a class="nav-link text-white" href="{{path("app_login")}}">Se connecter</a>
                     </li>
-                    {% endif %}
-
+                                
                     <li class="nav-item">
                         <a class="nav-link text-white" href="{{path("app_register")}}">S'inscrire</a>
-                    </li>
-
-               
-   
+                    </li>     
+                  {% endif %}
                 </ul>
             </div>
         </div>
@@ -114,9 +119,34 @@
    </main>
  
     
-    <footer style="background-color: #811412" class="text-center ">
-       <p class='text-white'>Sénégal Rekk <span class="fi fi-sn"></span></p>
-    </footer>
+    <footer style="background-color: #5c0d0b;" class="text-white py-4 mt-5">
+    <div class="container">
+        <div class="row text-center text-md-start align-items-center">
+
+            <div class="col-md-4 mb-3 mb-md-0 text-center">
+                <img src="{{ asset('images/cosaan2etoiles.png') }}" alt="Logo Sunu Cosaan" width="80">
+            </div>
+
+            <div class="col-md-4 mb-3 mb-md-0 text-center">
+                <p class="fw-bold fs-5 mb-1">Sunu Cosaan</p>
+                <p class="fst-italic mb-0">Sénégal Rekk <span class="fi fi-sn"></span></p>
+            </div>
+
+            <div class="col-md-4 text-center">
+                <ul class="list-unstyled mb-0">
+                    <li><a href="{{ path('app_visitor_welcome') }}" class="text-white text-decoration-none">Accueil</a></li>
+                    <li><a href="{{ path('app_visitor_blog_index') }}" class="text-white text-decoration-none">Blog</a></li>
+                    <li><a href="{{ path('app_contact') }}" class="text-white text-decoration-none">Contact</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr class="border-light mt-3">
+
+        <p class="text-center mb-0 small">© 2026 Sunu Cosaan — Tous droits réservés</p>
+    </div>
+</footer>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>AOS.init({ duration: 800, once: true });</script>

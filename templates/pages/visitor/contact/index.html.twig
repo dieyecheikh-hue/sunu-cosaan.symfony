@@ -1,57 +1,85 @@
 {% extends './themes/base_visitor.html.twig' %}
 
-
 {% block title %}Contact | Sunu Cosaan{% endblock %}
 
 {% block main %}
+
 <div class="container my-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6 shadow p-4">
-    
-            <div style="background-color: #811412" class="text-white py-4 text-center mb-4">
-                <h1 class="display-5" style="font-family: Georgia, serif;">Contactez-nous !</h1>
+    <div class="row g-0 shadow rounded-3 overflow-hidden">
+
+        
+        <div class="col-lg-4 text-white p-5 d-flex flex-column justify-content-between" style="background-color: #5c0d0b;">
+            <div>
+                <span class="badge rounded-pill px-3 py-2 mb-4 d-inline-block" style="background-color: #f0e6d3; color: #045622;">
+                    Sunu Cosaan
+                </span>
+                <h2 class="fw-bold mb-3" style="font-family: Georgia, serif;">Nous écrire</h2>
+                <hr class="border-warning opacity-75 mb-4" style="width: 40px; border-width: 2px !important;">
+                <p class="lh-lg text-white-75">Une question, une suggestion ou envie de contribuer à Sunu Cosaan ? Remplissez le formulaire et nous vous répondrons dans les plus brefs délais.</p>
+                <p class="lh-lg text-white-75">Nous sommes également ouverts aux collaborations avec des chercheurs, étudiants et membres de la diaspora sénégalaise.</p>
             </div>
+            <p class="mb-0 text-white-50 fst-italic small" style="font-family: Georgia, serif;">
+                "La téranga, c'est accueillir l'autre comme un des siens."
+            </p>
+        </div>
+
+       
+        <div class="col-lg-8 p-5" style="background-color: #fdfaf5;">
+
+            <h3 class="fw-bold mb-1" style="font-family: Georgia, serif; color: #811412;">
+                Contactez-nous !
+            </h3>
+            <hr class="mb-4 border-warning opacity-75" style="width: 40px; border-width: 2px !important;">
+
+            {% for message in app.flashes('error') %}
+                <div class="alert alert-danger text-center rounded-3 mb-4">{{ message }}</div>
+            {% endfor %}
 
             {% for message in app.flashes('success') %}
-                <div class="alert alert-success text-center">{{ message }}</div>
+                <div class="alert alert-success text-center rounded-3 mb-4">{{ message }}</div>
             {% endfor %}
 
             {{ form_start(form) }}
 
-                <div class="mb-3">
-                    <label>Prénom</label>
-                    <div class="text-danger">{{ form_errors(form.firstName) }}</div>
-                    {{ form_widget(form.firstName, {'attr': {'class': 'form-control'}}) }}
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Prénom</label>
+                    <div class="text-danger small">{{ form_errors(form.firstName) }}</div>
+                    {{ form_widget(form.firstName, {'attr': {'class': 'form-control rounded-3'}}) }}
                 </div>
-
-                <div class="mb-3">
-                    <label>Nom</label>
-                    <div class="text-danger">{{ form_errors(form.lastName) }}</div>
-                    {{ form_widget(form.lastName, {'attr': {'class': 'form-control'}}) }}
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Nom</label>
+                    <div class="text-danger small">{{ form_errors(form.lastName) }}</div>
+                    {{ form_widget(form.lastName, {'attr': {'class': 'form-control rounded-3'}}) }}
                 </div>
+            </div>
 
-                <div class="mb-3">
-                    <label>Email</label>
-                    <div class="text-danger">{{ form_errors(form.email) }}</div>
-                    {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
-                </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Email</label>
+                <div class="text-danger small">{{ form_errors(form.email) }}</div>
+                {{ form_widget(form.email, {'attr': {'class': 'form-control rounded-3'}}) }}
+            </div>
 
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Message</label>
+                <div class="text-danger small">{{ form_errors(form.message) }}</div>
+                {{ form_widget(form.message, {'attr': {'class': 'form-control rounded-3', 'rows': '6'}}) }}
+            </div>
 
-                <div class="mb-3">
-                    <label>Message</label>
-                    <div class="text-danger">{{ form_errors(form.message) }}</div>
-                    {{ form_widget(form.message, {'attr': {'class': 'form-control', 'rows': '5'}}) }}
-                </div>
-
-                <button style="background-color: #811412" type="submit" class="btn btn-primary w-100 shadow">Envoyer</button>
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="{{ path('app_visitor_welcome') }}" class="text-muted text-decoration-none">
+                    ← Retour à l'accueil
+                </a>
+                <button type="submit" class="btn text-white px-5 py-2 fw-semibold rounded-pill" style="background-color: #811412;">
+                    Envoyer
+                </button>
+            </div>
 
             {{ form_end(form) }}
 
-            <p class="text-center mt-3">
-                <a href="{{ path('app_visitor_welcome') }}">Retour à l'accueil</a>
-            </p>
-
         </div>
+
     </div>
 </div>
+
 {% endblock %}

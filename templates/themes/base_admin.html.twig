@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="auto">
+<html lang="fr" data-bs-theme="auto">
 
 <head>
     <meta charset="utf-8">
@@ -7,11 +7,10 @@
     <meta name="description" content="">
     <meta name="author" content="Cheikh">
     <meta name="publisher" content="Cheikh">
-    <meta name="generator" content="Astro v5.13.2">
 
     <title>Espace Admin</title>
 
-     {% block stylesheets %}
+    {% block stylesheets %}
         {{ encore_entry_link_tags('app') }}
     {% endblock %}
 
@@ -19,245 +18,204 @@
         {{ encore_entry_script_tags('app') }}
     {% endblock %}
 
-	{% block tiny_mce %}
-  <script src="https://cdn.tiny.cloud/1/jl1oetjpqfhndncgus5yz1c9k4xy8rvkwrnmj8j6vjrp6007/tinymce/8/tinymce.min.js" referrerpolicy="origin" crossorigin="anonymous"></script>
-<script>
-  tinymce.init({
-    selector: 'textarea#'
-  });
-</script>
-{% endblock %}
+    {% block tiny_mce %}
+        <script src="https://cdn.tiny.cloud/1/jl1oetjpqfhndncgus5yz1c9k4xy8rvkwrnmj8j6vjrp6007/tinymce/8/tinymce.min.js" referrerpolicy="origin" crossorigin="anonymous"></script>
+        <script>tinymce.init({ selector: 'textarea#' });</script>
+    {% endblock %}
 
-{% block flag_icons %}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.6.6/css/flag-icons.min.css" />
-{% endblock %}
+    {% block flag_icons %}
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.6.6/css/flag-icons.min.css">
+    {% endblock %}
 
-{% block aos %}
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
-{% endblock %}
+    {% block aos %}
+        <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    {% endblock %}
 
+    {% block j_query %}
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" crossorigin="anonymous"></script>
+    {% endblock %}
 
-	{% block j_query %}
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-	{% endblock %}
+    {% block datatables %}
+        <link href="https://cdn.datatables.net/v/bs5/jq-3.7.0/dt-2.3.7/datatables.min.css" rel="stylesheet" crossorigin="anonymous">
+        <script src="https://cdn.datatables.net/v/bs5/jq-3.7.0/dt-2.3.7/datatables.min.js" crossorigin="anonymous"></script>
+    {% endblock %}
 
-	{% block datatables %}
-		<link href="https://cdn.datatables.net/v/bs5/jq-3.7.0/dt-2.3.7/datatables.min.css" rel="stylesheet" integrity="sha384-TaPZIHS40hwajVHHLxaVNexgxbNrJTIRl7BUl34LA1SFjtWIrsAJkw5e73Pb2wQ+" crossorigin="anonymous">
- 
-		<script src="https://cdn.datatables.net/v/bs5/jq-3.7.0/dt-2.3.7/datatables.min.js" integrity="sha384-vt7Se62YlbFnFq+6GomzrzmNsmoyYSLuZlXUULIBkHoL6at7yZfsATRmsQ3MtuJP" crossorigin="anonymous"></script>
-	{% endblock %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
 
-    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/dashboard/">
-
-    <script src="/docs/5.3/assets/js/color-modes.js"></script>
-
-    <link href="/docs/5.3/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB">
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer">
-
-
-    {# Favicon #}
-
-  <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
     <link rel="manifest" href="/images/site.webmanifest">
-
-    <style>
-        .bd-placeholder-img {
-            font-size: 1.125rem;
-            text-anchor: middle;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            user-select: none;
-        }
-
-        @media (min-width: 768px) {
-            .bd-placeholder-img-lg {
-                font-size: 3.5rem;
-            }
-        }
-
-        .b-example-divider {
-            width: 100%;
-            height: 3rem;
-            background-color: #0000001a;
-            border: solid rgba(0, 0, 0, .15);
-            border-width: 1px 0;
-            box-shadow: inset 0 .5em 1.5em #0000001a,
-                inset 0 .125em .5em #00000026;
-        }
-
-        .b-example-vr {
-            flex-shrink: 0;
-            width: 1.5rem;
-            height: 100vh;
-        }
-
-        .bi {
-            vertical-align: -.125em;
-            fill: currentColor;
-        }
-
-        .nav-scroller {
-            position: relative;
-            z-index: 2;
-            height: 2.75rem;
-            overflow-y: hidden;
-        }
-
-        .nav-scroller .nav {
-            display: flex;
-            flex-wrap: nowrap;
-            padding-bottom: 1rem;
-            margin-top: -1px;
-            overflow-x: auto;
-            text-align: center;
-            white-space: nowrap;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .btn-bd-primary {
-            --bd-violet-bg: #712cf9;
-            --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
-            --bs-btn-font-weight: 600;
-            --bs-btn-color: var(--bs-white);
-            --bs-btn-bg: var(--bd-violet-bg);
-            --bs-btn-border-color: var(--bd-violet-bg);
-            --bs-btn-hover-color: var(--bs-white);
-            --bs-btn-hover-bg: #6528e0;
-            --bs-btn-hover-border-color: #6528e0;
-            --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
-            --bs-btn-active-color: var(--bs-btn-hover-color);
-            --bs-btn-active-bg: #5a23c8;
-            --bs-btn-active-border-color: #5a23c8;
-        }
-
-        .bd-mode-toggle {
-            z-index: 1500;
-        }
-
-        .bd-mode-toggle .bi {
-            width: 1em;
-            height: 1em;
-        }
-
-        .bd-mode-toggle .dropdown-menu .active .bi {
-            display: block !important;
-        }
-    </style>
 </head>
 
-<body>
-		<header style="background-color: #811412" class="navbar sticky-top flex-md-nowrap p-0 shadow" data-bs-theme="dark">
-			<a class="navbar-brand col-md-3 col-lg-2 me-0 px-3 fs-6 text-white" href="#"><img src="{{ asset('images/cosaan2etoiles.png') }}" alt="" width="110"></a>
-			<ul class="navbar-nav flex-row d-md-none">
-				<li class="nav-item text-nowrap">
-					<button class="nav-link px-3 text-white" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
-						<i class="fa-solid fa-bars"></i>
-					</button>
-				</li>
-			</ul>
-		</header>
+<body style="background-color: #f5ede0;">
 
-		<div style="background-color: #d9cab2" class="container-fluid min-vh-100">
-			<div class="row">
-				<div class="sidebar border border-right col-md-3 col-lg-2 p-0 bg-body-tertiary min-vh-100">
-					<div class="offcanvas-md offcanvas-end bg-body-tertiary" tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarMenuLabel">
-						<div class="offcanvas-header">
-							<h5 class="offcanvas-title" id="sidebarMenuLabel"></h5>
-							<button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu" aria-label="Close"></button>
-						</div>
-						<div class="offcanvas-body d-md-flex flex-column p-0 pt-lg-3 overflow-y-auto">
-							<ul class="nav flex-column">
-								<li class="nav-item">
-									<a class="nav-link d-flex align-items-center gap-2 text-dark" aria-current="page" href="{{path('app_admin_home')}}">
-										Tableau de bord
-									</a>
-								</li>
-								<li class="nav-item">
-									<a class="nav-link d-flex align-items-center gap-2 text-dark" href="{{path('app_admin_category_index')}}">
-										<i class="fa-solid fa-folder"></i>
-										Catégories
-									</a>
-								</li>
-								<li class="nav-item">
-									<a class="nav-link d-flex align-items-center gap-2 text-dark" href="{{path('app_admin_post_index')}}">
-										<i class="fa-solid fa-feather"></i>
-										Articles
-									</a>
-							     </li>
-								<li class="nav-item">
-									<a class="nav-link d-flex align-items-center gap-2 text-dark" href="{{path('app_admin_contacts')}}">
-										  <i class="fa-solid fa-envelope"></i>
-										Messages
-									</a>
-								</li>
-                                  <li>
-                                   <a class="nav-link d-flex align-items-center gap-2 text-dark" href="{{ path('app_admin_comments') }}">
-                                    <i class="fa-solid fa-comments"></i>
+   
+    <header style="background-color: #5c0d0b;" class="navbar flex-md-nowrap p-0 shadow" data-bs-theme="dark">
+        <a class="navbar-brand col-md-3 col-lg-2 me-0 px-3 text-white" href="{{ path('app_admin_home') }}">
+            <img src="{{ asset('images/cosaan2etoiles.png') }}" alt="Logo" width="110">
+        </a>
+        <span class="text-white-50 small d-none d-md-inline mx-auto">
+            Connecté en tant que <strong class="text-white">{{ app.user.firstName }}</strong>
+        </span>
+        <ul class="navbar-nav flex-row d-md-none me-2">
+            <li class="nav-item text-nowrap">
+                <button class="nav-link px-3 text-white" type="button"
+                        data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu"
+                        aria-controls="sidebarMenu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </li>
+        </ul>
+    </header>
+
+    <div class="container-fluid min-vh-100">
+        <div class="row">
+
+         
+            <div class="sidebar col-md-3 col-lg-2 p-0 min-vh-100" style="background-color: #ffffff; border-right: 2px solid #c9a84c;">
+                <div class="offcanvas-md offcanvas-end" tabindex="-1" id="sidebarMenu" style="background-color: #ffffff;">
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title"></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu"></button>
+                    </div>
+                    <div class="offcanvas-body d-md-flex flex-column p-0 pt-lg-3 overflow-y-auto">
+
+                       
+                        <div class="px-3 py-3 mb-2 d-flex align-items-center gap-2" style="border-bottom: 1px solid #f0e6d3;">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                                 style="width: 38px; height: 38px; background-color: #5c0d0b; color: #ffffff; font-size: .85rem; flex-shrink: 0;">
+                                {{ app.user.firstName|first|upper }}
+                            </div>
+                            <div>
+                                <p class="mb-0 fw-semibold small" style="color: #5c0d0b;">{{ app.user.firstName }} {{ app.user.lastName }}</p>
+                                <p class="mb-0 text-muted" style="font-size: .72rem;">Administrateur</p>
+                            </div>
+                        </div>
+
+                        <p class="px-3 mt-2 mb-1 text-uppercase fw-semibold text-muted" style="font-size: .68rem; letter-spacing: 1.5px;">Navigation</p>
+
+                        <ul class="nav flex-column px-2">
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2 rounded-2 mb-1" style="color: #5c0d0b;" href="{{ path('app_admin_home') }}">
+                                    <i class="fa-solid fa-gauge" style="color: #c9a84c;"></i>
+                                    Tableau de bord
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2 rounded-2 mb-1" style="color: #5c0d0b;" href="{{ path('app_admin_category_index') }}">
+                                    <i class="fa-solid fa-folder" style="color: #c9a84c;"></i>
+                                    Catégories
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2 rounded-2 mb-1" style="color: #5c0d0b;" href="{{ path('app_admin_post_index') }}">
+                                    <i class="fa-solid fa-feather" style="color: #c9a84c;"></i>
+                                    Articles
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2 rounded-2 mb-1" style="color: #5c0d0b;" href="{{ path('app_admin_contacts') }}">
+                                    <i class="fa-solid fa-envelope" style="color: #c9a84c;"></i>
+                                    Messages
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2 rounded-2 mb-1" style="color: #5c0d0b;" href="{{ path('app_admin_comments') }}">
+                                    <i class="fa-solid fa-comments" style="color: #c9a84c;"></i>
                                     Commentaires
-                                   </a>  
-                                </li>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2 rounded-2 mb-1" style="color: #5c0d0b;" href="{{ path('app_admin_userlist') }}">
+                                    <i class="fa-solid fa-users" style="color: #c9a84c;"></i>
+                                    Utilisateurs
+                                </a>
+                            </li>
+                        </ul>
 
+                        <hr class="mx-3 my-2" style="border-color: #f0e6d3;">
 
-								<li class="nav-item">
-									<a class="nav-link d-flex align-items-center gap-2 text-dark" href="{{path('app_admin_userlist')}}">
-										<i class="fa-solid fa-users"></i>
-										Utilisateurs
-									</a>
-								</li>
-								</li>
-							</ul>
+                        <p class="px-3 mb-1 text-uppercase fw-semibold text-muted" style="font-size: .68rem; letter-spacing: 1.5px;">Compte</p>
 
-                            <hr class="my-3">
-
-							<ul class="nav flex-column mb-auto">
-								<li class="nav-item">
-								<a class="nav-link d-flex align-items-center gap-2 text-dark" href="{{ path('app_admin_profile') }}">
-                                    <i class="fa-solid fa-user"></i>
+                        <ul class="nav flex-column px-2">
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2 rounded-2 mb-1" style="color: #5c0d0b;" href="{{ path('app_admin_profile') }}">
+                                    <i class="fa-solid fa-user" style="color: #c9a84c;"></i>
                                     Mon profil
                                 </a>
-								</li>
-								<li class="nav-item">
-									<a class="nav-link d-flex align-items-center gap-2 text-dark" href="{{ path('app_admin_settings') }}">
-										<i class="fa-solid fa-gear"></i>
-										Paramètres
-									</a>
-								</li>
-							</ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2 rounded-2 mb-1" style="color: #5c0d0b;" href="{{ path('app_admin_banned_emails') }}">
+                                    <i class="fa-solid fa-ban" style="color: #c9a84c;"></i>
+                                    Bloquer/Débloquer un email
+                                </a>
+                            </li>
+                        </ul>
 
-							<hr class="my-3">
+                        
 
-							<ul class="nav flex-column mb-auto">
-								<li class="nav-item">
-									<a class="nav-link d-flex align-items-center gap-2 text-dark" href="{{path('app_user_home')}}">
-										<i class="fa-solid fa-outdent"></i>
-										Espace utilisateur
-									</a>
-								</li>
-								<li class="nav-item">
-									<a class="nav-link d-flex align-items-center gap-2 text-dark" href="{{path('app_visitor_welcome')}}">
-										<i class="fa-solid fa-rotate-left"></i>
-										Retour au site
-									</a>
-								</li>
-								<li class="nav-item">
-									<a class="nav-link d-flex align-items-center gap-2 text-dark" href="{{path('app_logout')}}">
-										<i class="fa-solid fa-right-from-bracket"></i>
-                                        Déconnexion
-									</a>
-								</li>
-							</ul>
-						</div>
-					</div>
-				</div>
-               <main class="col-md-9 ms-sm-auto col-lg-10 p-0">
-					{% block main %}{% endblock %}
-				</main>
-			</div>
-		</div>
-	</body>
+                        <hr class="mx-3 my-2" style="border-color: #f0e6d3;">
+
+                        <p class="px-3 mb-1 text-uppercase fw-semibold text-muted" style="font-size: .68rem; letter-spacing: 1.5px;">Accès</p>
+
+                        <ul class="nav flex-column px-2 mb-3">
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2 rounded-2 mb-1" style="color: #5c0d0b;" href="{{ path('app_user_home') }}">
+                                    <i class="fa-solid fa-outdent" style="color: #c9a84c;"></i>
+                                    Espace utilisateur
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2 rounded-2 mb-1" style="color: #5c0d0b;" href="{{ path('app_visitor_welcome') }}">
+                                    <i class="fa-solid fa-rotate-left" style="color: #c9a84c;"></i>
+                                    Retour au site
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link d-flex align-items-center gap-2 rounded-2 mb-1" style="color: #5c0d0b;" href="{{ path('app_logout') }}">
+                                    <i class="fa-solid fa-right-from-bracket" style="color: #c9a84c;"></i>
+                                    Déconnexion
+                                </a>
+                            </li>
+                        </ul>
+
+                    </div>
+                </div>
+            </div>
+
+            
+            <main class="col-md-9 ms-sm-auto col-lg-10 p-0">
+                {% block main %}{% endblock %}
+            </main>
+
+        </div>
+    </div>
+
+   
+    <footer style="background-color: #5c0d0b;" class="text-white py-4">
+        <div class="container">
+            <div class="row text-center align-items-center">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <img src="{{ asset('images/cosaan2etoiles.png') }}" alt="Logo Sunu Cosaan" width="80">
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <p class="fw-bold fs-5 mb-1">Sunu Cosaan</p>
+                    <p class="fst-italic mb-0">Sénégal Rekk <span class="fi fi-sn"></span></p>
+                </div>
+                <div class="col-md-4">
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="{{ path('app_visitor_welcome') }}" class="text-white text-decoration-none">Accueil</a></li>
+                        <li><a href="{{ path('app_visitor_blog_index') }}" class="text-white text-decoration-none">Blog</a></li>
+                        <li><a href="{{ path('app_contact') }}" class="text-white text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-light mt-3">
+            <p class="text-center mb-0 small">© 2026 Sunu Cosaan — Tous droits réservés</p>
+        </div>
+    </footer>
+
+</body>
 </html>

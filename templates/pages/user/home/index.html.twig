@@ -1,72 +1,61 @@
 {% extends './themes/base_user.html.twig' %}
-
 {% block title %} Espace utilisateur | Sunu Cosaan {% endblock %}
-
 {% block description %} Tableau de bord {% endblock %}
 
-{% block main %} 
+{% block main %}
 
-<div style="background-color: #811412" class="text-white py-4 text-center mb-4">
-    <h1 class="display-5" style="font-family: Georgia, serif;">
+<div style="background-color: #5c0d0b;" class="text-white py-5 text-center mb-5 shadow">
+    <h1 class="display-4 fw-bold" style="font-family: Georgia, serif; letter-spacing: 1px;">
         Bienvenue, {{ app.user.firstName }} !
     </h1>
+    <hr class="mx-auto border-warning opacity-75 mt-3" style="width: 60px; border-width: 2px !important;">
 </div>
 
-<div class="container">
+<div class="container mb-5">
 
-   
-    <div class="card shadow p-4 mb-3" style="background-color: #f0e6d3;">
-        <h3 class="text-center my-3" style="font-family: Georgia, serif; color: #045622;">
+    <div class="card border-0 shadow-sm rounded-3 p-4 p-lg-5 mb-5 border-start border-4 border-warning"
+         style="background-color: #f0e6d3;" data-aos="fade-up">
+        <h3 class="text-center mb-4 fw-bold" style="font-family: Georgia, serif; color: #045622;">
             Bienvenue dans la famille Sunu Cosaan !
         </h3>
-        <div class="fs-5">
-            <p>Cher(e) membre, nous sommes profondément touchés par votre décision de rejoindre la communauté <strong>Sunu Cosaan</strong> et nous vous en remercions chaleureusement. Votre inscription est bien plus qu'un simple geste — c'est un acte d'amour pour la culture sénégalaise et un témoignage de votre attachement à la préservation de notre héritage commun.</p>
-
-            <p>En tant que membre, vous avez désormais accès à l'ensemble de nos articles rédigés avec passion. Vous pouvez également nous faire part de vos suggestions pour les prochains articles — vos idées sont notre plus grande source d'inspiration.</p>
-
-            <p>Ensemble, dans l'esprit de la <em>téranga</em>, construisons un espace de savoir, de partage et de fierté culturelle. Bienvenue chez vous. <span class="fi fi-sn"></span></p>
-
-            <div class="d-flex justify-content-center">
-                <img class="img-fluid w-50" src="{{ asset('images/sunucosaan2.png') }}" alt="">
-            </div>
-
+        <div class="fs-5 lh-lg">
+            <p>Cher(e) membre, en franchissant ce pas, vous venez de rejoindre bien plus qu'un simple site, vous intégrez une famille unie par l'amour profond de la culture sénégalaise et le désir ardent de la faire rayonner. Votre présence ici est un cadeau précieux, et nous vous en sommes infiniment reconnaissants.</p>
+            <p>En tant que membre, vous avez désormais accès à l'intégralité de nos articles rédigés avec passion et dévotion, accompagnés des espaces commentaire. Chaque mot, chaque récit, chaque portrait a été pensé pour vous, pour vous faire voyager au cœur des ethnies, des traditions et des histoires qui forgent l'identité du Sénégal. Lisez, explorez, ressentez.</p>
+            <p class="mb-0">Vos idées nous sont précieuses. Si un sujet vous tient à cœur, si une histoire mérite d'être racontée, faites-le nous savoir. Vous êtes désormais acteur de cette aventure culturelle. Ensemble, dans l'esprit de la <em>téranga</em>, bâtissons un espace de mémoire, de partage et de fierté. Bienvenue chez vous. Bienvenue chez <strong>Sunu Cosaan</strong>. <span class="fi fi-sn"></span></p>
         </div>
     </div>
 
-   
-    <h2 class="text-center my-4" style="font-family: Georgia, serif; color: #045622;">
+    <h2 class="text-center mb-5 fw-bold" style="font-family: Georgia, serif; color: #045622;" data-aos="fade-up">
         Nos derniers articles
     </h2>
 
-    <div class="row justify-content-center">
-        <div class="col-lg-8">
-
-            {% for post in posts %}
-            <div class="card shadow p-4 mb-4 text-center data-aos="flip-left">
+    <div class="row align-items-stretch g-4">
+        {% for post in posts|slice(0, 3) %}
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+            <div class="card border-0 shadow-sm rounded-3 overflow-hidden h-100 article-card">
                 {% if post.image %}
-                    <div class="d-flex justify-content-center mb-3">
-                        <img class="img-fluid" style="max-height: 150px; object-fit: cover;" 
-                             src="{{ vich_uploader_asset(post, 'imageFile') }}" 
-                             alt="{{ post.title }}">
-                    </div>
+                    <img class="card-img-top" style="height: 200px; object-fit: cover; object-position: center;"
+                         src="{{ vich_uploader_asset(post, 'imageFile') }}" alt="{{ post.title }}">
                 {% endif %}
-
-                <h3>{{ post.title }}</h3>
-                <p class="text-muted">{{ post.category.name }}</p>
-                <p>{{ post.description }}</p>
-
-                <div>
-                    <a class="btn text-white" style="background-color: #a70a08" 
-                       href="{{ path('app_user_show_show', {'slug': post.slug}) }}">
-                        Lire l'article
-                    </a>
+                <div class="card-body d-flex flex-column text-center p-4">
+                    <span class="badge mb-3 align-self-center px-3 py-2 rounded-pill"
+                          style="background-color: #f0e6d3; color: #045622;">
+                        {{ post.category.name }}
+                    </span>
+                    <h3 class="card-title fw-bold fs-5 mb-3" style="font-family: Georgia, serif;">{{ post.title }}</h3>
+                    <p class="card-text text-muted flex-grow-1">{{ post.description }}</p>
+                    <div class="mt-auto pt-3">
+                        <a class="btn text-white px-4 py-2 rounded-pill fw-semibold" style="background-color: #5c0d0b;"
+                           href="{{ path('app_user_show_show', {'slug': post.slug}) }}">
+                            Lire l'article
+                        </a>
+                    </div>
                 </div>
             </div>
-            {% else %}
-                <p class="text-center">Aucun article publié pour le moment.</p>
-            {% endfor %}
-
         </div>
+        {% else %}
+            <p class="text-center w-100 text-muted fst-italic">Aucun article publié pour le moment.</p>
+        {% endfor %}
     </div>
 
 </div>

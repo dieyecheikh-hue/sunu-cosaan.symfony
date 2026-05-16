@@ -4,46 +4,76 @@
 
 {% block main %}
 
-<div style="background-color: #811412" class="text-white py-4 text-center mb-4">
-    <h1 class="display-5" style="font-family: Georgia, serif;">Tableau de bord</h1>
+
+<div style="background-color: #5c0d0b;" class="text-white py-5 text-center mb-5 shadow">
+    <h1 class="display-4 fw-bold" style="font-family: Georgia, serif;">Tableau de bord</h1>
+    <hr class="mx-auto border-warning opacity-75 mt-3" style="width: 60px; border-width: 2px !important;">
 </div>
 
-<div class="container my-4">
+<div class="container mb-5">
     <div class="row g-4">
 
-        <div class="col-md-3">
-            <div class="card text-center shadow p-3" style="border-top: 4px solid #811412">
-                <i class="fa-solid fa-feather fa-2x mb-2" style="color: #811412"></i>
-                <h2>{{ totalPosts }}</h2>
-                <p class="">Articles publiés</p>
-                <a href="{{ path('app_admin_post_index') }}" class="btn btn-sm text-white mt-2" style="background-color: #811412">Voir</a>
+        
+        <div class="col-md-3 col-sm-6">
+            <div class="card border-0 shadow-sm rounded-3 p-4 h-100 text-center" style="background-color: #fdfaf5;">
+                <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
+                     style="width: 70px; height: 70px; background-color: #5c0d0b;">
+                    <i class="fa-solid fa-feather fa-lg" style="color: #c9a84c;"></i>
+                </div>
+                <h2 class="fw-bold mb-1" style="font-size: 2.5rem; color: #5c0d0b;">{{ totalPosts }}</h2>
+                <p class="text-muted small text-uppercase fw-semibold mb-3" style="letter-spacing: 1px;">Articles publiés</p>
+                <hr style="border-color: #c9a84c; opacity: 1; border-width: 2px;">
+                <a href="{{ path('app_admin_post_index') }}" class="small fw-semibold text-decoration-none" style="color: #5c0d0b;">
+                    Gérer les articles →
+                </a>
             </div>
         </div>
 
-        <div class="col-md-3">
-            <div class="card text-center shadow p-3" style="border-top: 4px solid #811412">
-                <i class="fa-solid fa-users fa-2x mb-2" style="color: #811412"></i>
-                <h2>{{ totalUsers }}</h2>
-                <p class="">Utilisateurs</p>
-                <a href="{{ path('app_admin_userlist') }}" class="btn btn-sm text-white mt-2" style="background-color: #811412">Voir</a>
+       
+        <div class="col-md-3 col-sm-6">
+            <div class="card border-0 shadow-sm rounded-3 p-4 h-100 text-center" style="background-color: #fdfaf5;">
+                <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
+                     style="width: 70px; height: 70px; background-color: #5c0d0b;">
+                    <i class="fa-solid fa-users fa-lg" style="color: #c9a84c;"></i>
+                </div>
+                <h2 class="fw-bold mb-1" style="font-size: 2.5rem; color: #5c0d0b;">{{ totalUsers }}</h2>
+                <p class="text-muted small text-uppercase fw-semibold mb-3" style="letter-spacing: 1px;">Utilisateurs</p>
+                <hr style="border-color: #c9a84c; opacity: 1; border-width: 2px;">
+                <a href="{{ path('app_admin_userlist') }}" class="small fw-semibold text-decoration-none" style="color: #5c0d0b;">
+                    Gérer les utilisateurs →
+                </a>
             </div>
         </div>
 
-        <div class="col-md-3">
-            <div class="card text-center shadow p-3" style="border-top: 4px solid #811412">
-                <i class="fa-solid fa-comments fa-2x mb-2" style="color: #811412"></i>
-                <h2>{{ totalComments }}</h2>
-                <p class="">Commentaires</p>
-                <a href="{{ path('app_admin_comments') }}" class="btn btn-sm text-white mt-2" style="background-color: #811412">Voir</a>
+     
+        <div class="col-md-3 col-sm-6">
+            <div class="card border-0 shadow-sm rounded-3 p-4 h-100 text-center" style="background-color: #fdfaf5;">
+                <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
+                     style="width: 70px; height: 70px; background-color: #5c0d0b;">
+                    <i class="fa-solid fa-comments fa-lg" style="color: #c9a84c;"></i>
+                </div>
+                <h2 class="fw-bold mb-1" style="font-size: 2.5rem; color: #5c0d0b;">{{ totalComments }}</h2>
+                <p class="text-muted small text-uppercase fw-semibold mb-3" style="letter-spacing: 1px;">Commentaires</p>
+                <hr style="border-color: #c9a84c; opacity: 1; border-width: 2px;">
+                <a href="{{ path('app_admin_comments') }}" class="small fw-semibold text-decoration-none" style="color: #5c0d0b;">
+                    Gérer les commentaires →
+                </a>
             </div>
         </div>
 
-        <div class="col-md-3">
-            <div class="card text-center shadow p-3" style="border-top: 4px solid #811412">
-                <i class="fa-solid fa-envelope fa-2x mb-2" style="color: #811412"></i>
-                <h2>{{ totalContacts }}</h2>
-                <p class="">Messages reçus</p>
-                <a href="{{ path('app_admin_contacts') }}" class="btn btn-sm text-white mt-2" style="background-color: #811412">Voir</a>
+       
+        <div class="col-md-3 col-sm-6">
+            <div class="card border-0 shadow-sm rounded-3 p-4 h-100 text-center" style="background-color: #fdfaf5;">
+                <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
+                     style="width: 70px; height: 70px; background-color: #5c0d0b;">
+                    <i class="fa-solid fa-envelope fa-lg" style="color: #c9a84c;"></i>
+                </div>
+                <h2 class="fw-bold mb-1" style="font-size: 2.5rem; color: #5c0d0b;">{{ totalContacts }}</h2>
+                <p class="text-muted small text-uppercase fw-semibold mb-3" style="letter-spacing: 1px;">Messages reçus</p>
+                <hr style="border-color: #c9a84c; opacity: 1; border-width: 2px;">
+                <a href="{{ path('app_admin_contacts') }}" class="small fw-semibold text-decoration-none" style="color: #5c0d0b;">
+                    Voir les messages →
+                </a>
             </div>
         </div>
 
