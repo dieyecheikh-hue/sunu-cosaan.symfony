@@ -28,10 +28,8 @@
     <div class="col-lg-8">
         <div class="row g-0 shadow rounded-3 overflow-hidden">
 
-            
             <div class="col-lg-4 text-white p-4 d-flex flex-column justify-content-between" style="background-color: #5c0d0b;">
                 <div>
-
                     <span class="badge rounded-pill px-3 py-2 mb-4" style="background-color: #f0e6d3; color: #045622;">
                         Sunu Cosaan
                     </span>
@@ -44,7 +42,6 @@
                 </p>
             </div>
 
-           
             <div class="col-lg-8 p-4" style="background-color: #fdfaf5;">
 
                 <h3 class="fw-bold mb-1" style="font-family: Georgia, serif; color: #5c0d0b;">
@@ -74,19 +71,23 @@
 
                 <div class="mb-3">
                     <label class="form-label fw-semibold small">Email</label>
+                    <div class="text-danger small">{{ form_errors(registrationForm.email) }}</div>
                     {{ form_widget(registrationForm.email, {'attr': {'class': 'form-control rounded-3'}}) }}
                 </div>
 
-                <div class="row g-3 mb-4">
+                <div class="row g-3 mb-2">
                     <div class="col-md-6">
                         <label class="form-label fw-semibold small">Mot de passe</label>
                         {{ form_widget(registrationForm.password.first, {'attr': {'class': 'form-control rounded-3', 'placeholder': 'Min. 12 caractères'}}) }}
+                        <div class="text-danger small mt-1">{{ form_errors(registrationForm.password.first) }}</div>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold small">Confirmation</label>
                         {{ form_widget(registrationForm.password.second, {'attr': {'class': 'form-control rounded-3', 'placeholder': 'Min. 12 caractères'}}) }}
+                        <div class="text-danger small mt-1">{{ form_errors(registrationForm.password.second) }}</div>
                     </div>
                 </div>
+                <div class="text-danger small mb-3">{{ form_errors(registrationForm.password) }}</div>
 
                 <div class="d-grid mb-3">
                     <input type="submit" class="btn text-white fw-semibold py-2 rounded-pill"
